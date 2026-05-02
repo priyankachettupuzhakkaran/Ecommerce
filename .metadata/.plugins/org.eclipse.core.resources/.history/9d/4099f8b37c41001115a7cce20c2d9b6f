@@ -1,0 +1,5 @@
+package com.priyanka.userservice.repository;
+
+public interface RoleRepository {
+
+}

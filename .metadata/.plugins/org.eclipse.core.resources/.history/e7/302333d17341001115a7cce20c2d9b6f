@@ -1,0 +1,5 @@
+package com.priyanka.userservice.dto;
+
+public class RegisterResponse {
+
+}

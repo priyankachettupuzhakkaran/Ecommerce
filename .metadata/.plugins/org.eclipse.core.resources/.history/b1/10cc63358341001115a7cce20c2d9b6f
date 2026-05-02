@@ -1,0 +1,5 @@
+package com.priyanka.userservice.Exception;
+
+public class GlobalExceptionHandler {
+
+}

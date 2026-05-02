@@ -1,0 +1,24 @@
+syntax = "proto3";
+option java_package = "com.example.grpc";
+option java_multiple_files = true;
+service InventoryService {
+	rpc CheckStock(CheckStockRequest)
+	returns (CheckStockResponse);
+	rpc ReduceStock (ReduceStockRequest)
+	returns (ReduceStockResponse);
+}
+message CheckStockRequest {
+	int64 productId = 1;
+	int32 quantity = 2;
+}
+message CheckStockResponse {
+ bool available = 1;
+ 	
+}
+message ReduceStockRequest {
+	 int64 productId = 1;
+	 int32 quantity = 2;
+ }
+message ReduceStockResponse {
+ 	bool success = 1;
+ }

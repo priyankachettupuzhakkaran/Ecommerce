@@ -1,0 +1,85 @@
+package com.example.demo.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.Entity.Order;
+import com.example.demo.Entity.OrderProduct;
+import com.example.demo.Repository.OrderRepository;
+import com.example.demo.dto.OrderRequest;
+import com.example.demo.dto.OrderResponse;
+import com.example.demo.dto.ProductRequest;
+import com.example.demo.dto.ProductResponse;
+import com.example.demo.grpc.InventoryGrpcClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+@Service
+public class OrderService {
+	
+	private OrderRepository repo;
+	private static final Logger log = LoggerFactory.getLogger(OrderService.class);
+	private OrderProductService opservice;
+	
+	private final InventoryGrpcClient inventoryClient;
+//	
+	 public OrderService(OrderRepository repo,
+             OrderProductService opservice, InventoryGrpcClient inventoryClient
+            ) {
+				this.repo = repo;
+				this.opservice = opservice;
+				this.inventoryClient = inventoryClient;
+				
+				}
+//	
+//	 
+	public OrderResponse createOrder(OrderRequest req) {
+		System.out.println("DEBUG INSTANCE: " + System.currentTimeMillis());
+		log.info("Order service firing");
+		List<ProductRequest> prs = req.getProducts();
+		boolean available = true;
+		for (ProductRequest pr :prs) {
+			log.info("Product ID: {}", pr.getProduct());
+			if (!inventoryClient.checkStock(pr.getProduct(), pr.getQuantity())) {
+				System.out.println("triggering the service check");
+				available = false;
+				break;
+			}
+		}
+		
+		 if (!available) {
+	            throw new RuntimeException("Out of stock");
+	        }
+		Order order = new Order();
+		
+		order.setOrderedBy(req.getOrderedBy());
+		order.setOrderedUsername(req.getOrderedUsername());
+		order.setStatus(req.getStatus());
+		order.setTotalAmount(req.getTotalAmount());
+		
+		Order createdOrder = repo.save(order);
+		
+		 
+		List<ProductResponse> ops = opservice.save(req.getProducts(), createdOrder);
+		
+		for (ProductResponse op: ops) {
+			boolean success = inventoryClient.reduceStock(op.getProduct(), op.getQuantity());
+			System.out.println("triggering the service reduce");
+			if (!success) {
+		        throw new RuntimeException("Failed during stock reduction");
+		    }
+		}
+//		
+		OrderResponse response = new OrderResponse();
+		response.setId(createdOrder.getId());
+		response.setOrderedUsername(createdOrder.getOrderedUsername());
+		response.setStatus(createdOrder.getStatus());
+		response.setTotalAmount(createdOrder.getTotalAmount());
+		response.setProducts(ops);
+		return response;
+	}
+	
+
+}

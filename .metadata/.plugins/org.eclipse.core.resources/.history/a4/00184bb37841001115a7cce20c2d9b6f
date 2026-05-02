@@ -1,0 +1,11 @@
+package com.priyanka.userservice.controller;
+@RestController
+public class AuthController {
+	@Autowired
+	private 
+	@PostMapping('/register')
+	public ResponseEntity<ApiResponse<RegisterResponse>> register(@RequestBody RegisterRequest req) {
+		service.register(req);
+	}
+
+}

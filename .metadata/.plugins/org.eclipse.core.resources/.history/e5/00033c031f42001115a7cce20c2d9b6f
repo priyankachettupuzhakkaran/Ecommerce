@@ -1,0 +1,22 @@
+package com.priyanka.userservice.entity;
+
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
+import com.priyanka.userservice.repository.UserRepository;
+
+public class MyUserDetailsService implements UserDetailsService {
+	private UserRepository userRepo;
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+		// TODO Auto-generated method stub
+		User user = userRepo.findByUsername(username);
+		if (user == null)
+			throw new UsernameNotFoundException("user not found");
+		return new UserPrincipal(user);
+		
+		
+	}
+
+}

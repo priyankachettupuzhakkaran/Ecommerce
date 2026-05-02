@@ -1,0 +1,5 @@
+package com.priyanka.userservice.controller;
+
+public class UserController {
+
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<typeInfoHistroy>
+    <typeInfo handle="=userservice/C:\/Users\/DELL\/.gradle\/caches\/modules-2\/files-2.1\/org.springframework.data\/spring-data-jpa\/4.0.5\/fbb375863a4deb4df21b803756b97b767e18559a\/spring-data-jpa-4.0.5.jar=/gradle_used_by_scope=/main,test=/&lt;org.springframework.data.jpa.repository(JpaRepository.class[JpaRepository" modifiers="1537" timestamp="1777206806821"/>
+    <typeInfo handle="=userservice/C:\/Users\/DELL\/.gradle\/caches\/modules-2\/files-2.1\/org.springframework.security\/spring-security-core\/7.0.5\/9d331a891df2aa811eb91ffad056bb5077e471e8\/spring-security-core-7.0.5.jar=/gradle_used_by_scope=/main,test=/&lt;org.springframework.security.core.userdetails(UserDetailsService.class[UserDetailsService" modifiers="1537" timestamp="1777206805517"/>
+    <typeInfo handle="=userservice/C:\/Users\/DELL\/.gradle\/caches\/modules-2\/files-2.1\/org.springframework.security\/spring-security-core\/7.0.5\/9d331a891df2aa811eb91ffad056bb5077e471e8\/spring-security-core-7.0.5.jar=/gradle_used_by_scope=/main,test=/&lt;org.springframework.security.core.userdetails(UserDetails.class[UserDetails" modifiers="1537" timestamp="1777206805517"/>
+</typeInfoHistroy>

@@ -1,0 +1,9 @@
+package com.priyanka.userservice.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.priyanka.userservice.entity.UserRole;
+
+public class RoleRepository implements JpaRepository<UserRole, Long> {
+
+}

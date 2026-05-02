@@ -1,0 +1,6 @@
+rootProject.name = 'Ecommere'
+
+include 'commonsecurity'
+include 'userservice'
+include 'orderservice'
+include 'inventoryservice'

@@ -1,0 +1,45 @@
+package com.priyanka.userservice.service;
+
+
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.priyanka.userservice.Exception.UserAlreadyExistsException;
+import com.priyanka.userservice.dto.RegisterRequest;
+import com.priyanka.userservice.dto.RegisterResponse;
+import com.priyanka.userservice.entity.User;
+import com.priyanka.userservice.entity.UserRole;
+import com.priyanka.userservice.repository.RoleRepository;
+import com.priyanka.userservice.repository.UserRepository;
+@Service
+public class AuthService {
+	@Autowired
+	private UserRepository repo;
+	@Autowired
+	private RoleRepository roleRepo;
+	private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(12);
+	public RegisterResponse register(RegisterRequest req) {
+		User existingUser = repo.findByUsername(req.getUsername());
+		if(existingUser!= null) {
+			throw new UserAlreadyExistsException("user already exists try logging in");
+		}
+		User user = new User();
+		user.setUsername(req.getUsername());
+		user.setPassword(passwordEncoder.encode(req.getPassword()));
+		user.setStatus(req.getStatus());
+		UserRole role = roleRepo.findByName(req.getRole());
+		user.setRole(role);
+		User createdUser = repo.save(user);
+		RegisterResponse response = new RegisterResponse();
+		response.setId(createdUser.getId());
+		response.setUsername(createdUser.getUsername());
+		response.setStatus(createdUser.getStatus());
+		response.setRole(createdUser.getRole().getName());
+		return response;
+		
+		
+	}
+
+}

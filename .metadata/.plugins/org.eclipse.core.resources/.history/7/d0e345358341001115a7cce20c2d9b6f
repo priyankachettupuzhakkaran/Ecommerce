@@ -1,0 +1,22 @@
+package com.priyanka.userservice.entity;
+
+public class UserRole {
+	private long id;
+	private String name;
+	public UserRole() {
+		super();
+	}
+	public UserRole(long id, String name) {
+		super();
+		this.id = id;
+		this.name = name;
+	}
+	public long getId() {
+		return id;
+	}
+	public String getName() {
+		return name;
+	}
+	
+
+}

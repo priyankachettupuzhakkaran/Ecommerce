@@ -1,0 +1,33 @@
+package com.priyanka.userservice.service;
+
+
+
+import com.priyanka.userservice.dto.RegisterRequest;
+import com.priyanka.userservice.dto.RegisterResponse;
+import com.priyanka.userservice.entity.User;
+import com.priyanka.userservice.entity.UserRole;
+import com.priyanka.userservice.repository.RoleRepository;
+import com.priyanka.userservice.repository.UserRepository;
+
+public class AuthService {
+	private UserRepository repo;
+	private RoleRepository roleRepo;
+	public RegisterResponse register(RegisterRequest req) {
+		User user = new User();
+		user.setUsername(req.getUsername());
+		user.setPassword(req.getPassword());
+		user.setStatus(req.getStatus());
+		UserRole role = roleRepo.findByName(req.getRole()).orElseThrow();
+		user.setRole(role);
+		User user = repo.save(user);
+		RegisterResponse response = new RegisterResponse();
+		response.setId(user.getId());
+		response.getUsername(user.getUsername());
+		response.setStatus(user.getStatus());
+		response.setRole(user.getRole().getName());
+		return response;
+		
+		
+	}
+
+}

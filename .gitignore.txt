@@ -1,0 +1,9 @@
+/build/
+/.gradle/
+*.class
+*.log
+/target/
+.project
+.classpath
+.settings/
+.sts4-cache/

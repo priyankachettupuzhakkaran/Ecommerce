@@ -1,0 +1,5 @@
+package com.priyanka.userservice.entity;
+
+public class UserRole {
+
+}
