@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stripe Payment Test</title>
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+  <h2>Pay Now</h2>
+
+  <form id="payment-form">
+    <div id="card-element"></div>
+    <br/>
+    <button type="submit">Pay</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    const stripe = Stripe("pk_test_51TTFvu02A0lMCfOZoF8dr5VPyP3RfKZBNEcqAiDycVFK4JKEDiJafBivxYi7ygWVlUWtaBCtqzDTxbTPXRCW0czz004xW9BoHn"); // 🔥 replace
+
+    let elements = stripe.elements();
+    let card = elements.create("card");
+    card.mount("#card-element");
+
+    document.getElementById("payment-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // 🔥 Call your backend (Order Service)
+      const response = await fetch("http://localhost:8081/orders/4/confirm", {
+        method: "POST"
+      });
+
+      const clientSecret = await response.text();
+
+      // 🔥 Confirm payment
+      const result = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: {
+          card: card
+        }
+      });
+
+      if (result.error) {
+        document.getElementById("result").innerText = "❌ Payment Failed";
+      } else {
+        if (result.paymentIntent.status === "succeeded") {
+          document.getElementById("result").innerText = "✅ Payment Success";
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

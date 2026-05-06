@@ -14,7 +14,7 @@ public class InventoryGrpcClient {
 				.setProductId(productId)
 				.setQuantity(quantity)
 				.build();
-		System.out.println("reaching grpc client checkstock");
+		
 		CheckStockResponse response = inventoryStub.checkStock(request);
 		return response.getAvailable();
 	}
@@ -23,7 +23,7 @@ public class InventoryGrpcClient {
 				.setProductId(productId)
 				.setQuantity(quantity)
 				.build();
-		System.out.println("Reaching Grpc client reduceStock");
+		
 		ReduceStockResponse response = inventoryStub.reduceStock(request);
 		return response.getSuccess();
 	}

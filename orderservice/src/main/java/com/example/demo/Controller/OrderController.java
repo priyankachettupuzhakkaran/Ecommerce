@@ -3,10 +3,12 @@ package com.example.demo.Controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.Service.OrderService;
@@ -24,9 +26,11 @@ public class OrderController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse("Order Created", response));
 		
 	}
-	@GetMapping("/test")
-	public String test() {
-	    System.out.println("CONTROLLER HIT");
-	    return "OK";
+	
+	@PostMapping("/orders/{id}/confirm")
+	public ResponseEntity<ApiResponse<String>> confirmOrder(@PathVariable("id") long id) {
+		String clientSecret = service.confirmOrder(id);
+		return ResponseEntity.ok().body(new ApiResponse("confirming order", clientSecret));
 	}
+	
 }

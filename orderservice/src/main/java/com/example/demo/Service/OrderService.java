@@ -14,23 +14,29 @@ import com.example.demo.dto.OrderResponse;
 import com.example.demo.dto.ProductRequest;
 import com.example.demo.dto.ProductResponse;
 import com.example.demo.grpc.InventoryGrpcClient;
+import com.example.demo.grpc.PaymentClient;
+import com.priyanka.paymentservice.grpc.PaymentResponse;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 @Service
 public class OrderService {
 	
 	private OrderRepository repo;
+	
+	private PaymentClient paymentClient;
 	private static final Logger log = LoggerFactory.getLogger(OrderService.class);
 	private OrderProductService opservice;
 	
 	private final InventoryGrpcClient inventoryClient;
 //	
 	 public OrderService(OrderRepository repo,
-             OrderProductService opservice, InventoryGrpcClient inventoryClient
+             OrderProductService opservice, InventoryGrpcClient inventoryClient, PaymentClient paymentClient
             ) {
 				this.repo = repo;
 				this.opservice = opservice;
 				this.inventoryClient = inventoryClient;
+				this.paymentClient = paymentClient;
 				
 				}
 //	
@@ -56,7 +62,7 @@ public class OrderService {
 		
 		order.setOrderedBy(req.getOrderedBy());
 		order.setOrderedUsername(req.getOrderedUsername());
-		order.setStatus(req.getStatus());
+		order.setStatus("DRAFT");
 		order.setTotalAmount(req.getTotalAmount());
 		
 		Order createdOrder = repo.save(order);
@@ -79,6 +85,16 @@ public class OrderService {
 		response.setTotalAmount(createdOrder.getTotalAmount());
 		response.setProducts(ops);
 		return response;
+	}
+	public String confirmOrder(Long id) {
+		Order order = repo.findById(id).orElseThrow();
+		if (!"DRAFT".equals(order.getStatus())) {
+			throw new RuntimeException("invalid status");
+		}
+		PaymentResponse response = paymentClient.createPayment(id, order.getTotalAmount());
+		order.setStatus("PENDING_PAYMENT");
+		repo.save(order);
+		return response.getClientSecret();
 	}
 	
 
