@@ -4,8 +4,12 @@ option java_multiple_files = true;
 service InventoryService {
 	rpc CheckStock(CheckStockRequest)
 	returns (CheckStockResponse);
-	rpc ReduceStock (ReduceStockRequest)
-	returns (ReduceStockResponse);
+	rpc ReserveStock (ReserveStockRequest)
+	returns (ReserveStockResponse);
+	rpc ConfirmStock (ConfirmStockRequest)
+	returns (ConfirmStockResponse);
+	rpc ReleaseStock (ReleaseStockRequest)
+	returns (ReleaseStockResponse);
 }
 message CheckStockRequest {
 	int64 productId = 1;
@@ -15,10 +19,23 @@ message CheckStockResponse {
  bool available = 1;
  	
 }
-message ReduceStockRequest {
+message ReserveStockRequest {
 	 int64 productId = 1;
 	 int32 quantity = 2;
+	 int64 orderId =3;
  }
-message ReduceStockResponse {
+message ReserveStockResponse {
  	bool success = 1;
+ }
+ message ConfirmStockRequest{
+  int64 orderId =1;
+ }
+ message ConfirmStockResponse{
+ bool success=1;
+ }
+ message ReleaseStockRequest{
+ int64 orderId=1;
+ }
+ message ReleaseStockResponse{
+ bool success=1;
  }

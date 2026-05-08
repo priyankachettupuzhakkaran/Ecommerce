@@ -23,6 +23,8 @@ public class SecurityConfig {
         return http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
+            		.requestMatchers("/addProduct")
+                    .hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form.disable())

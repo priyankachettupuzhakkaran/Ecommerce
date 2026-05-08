@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.Entity.Order;
 import com.example.demo.Entity.OrderProduct;
+import com.example.demo.Repository.OrderProductRepository;
 import com.example.demo.Repository.OrderRepository;
 import com.example.demo.dto.OrderRequest;
 import com.example.demo.dto.OrderResponse;
@@ -23,6 +24,7 @@ import org.slf4j.LoggerFactory;
 public class OrderService {
 	
 	private OrderRepository repo;
+	private OrderProductRepository opRepo;
 	
 	private PaymentClient paymentClient;
 	private static final Logger log = LoggerFactory.getLogger(OrderService.class);
@@ -30,10 +32,11 @@ public class OrderService {
 	
 	private final InventoryGrpcClient inventoryClient;
 //	
-	 public OrderService(OrderRepository repo,
+	 public OrderService(OrderRepository repo,OrderProductRepository opRepo,
              OrderProductService opservice, InventoryGrpcClient inventoryClient, PaymentClient paymentClient
             ) {
 				this.repo = repo;
+				this.opRepo = opRepo;
 				this.opservice = opservice;
 				this.inventoryClient = inventoryClient;
 				this.paymentClient = paymentClient;
@@ -49,7 +52,7 @@ public class OrderService {
 		for (ProductRequest pr :prs) {
 			log.info("Product ID: {}", pr.getProduct());
 			if (!inventoryClient.checkStock(pr.getProduct(), pr.getQuantity())) {
-				System.out.println("triggering the service check");
+				
 				available = false;
 				break;
 			}
@@ -69,14 +72,14 @@ public class OrderService {
 		
 		 
 		List<ProductResponse> ops = opservice.save(req.getProducts(), createdOrder);
-		
-		for (ProductResponse op: ops) {
-			boolean success = inventoryClient.reduceStock(op.getProduct(), op.getQuantity());
-			System.out.println("triggering the service reduce");
-			if (!success) {
-		        throw new RuntimeException("Failed during stock reduction");
-		    }
-		}
+//		
+//		for (ProductResponse op: ops) {
+//			boolean success = inventoryClient.reduceStock(op.getProduct(), op.getQuantity());
+//			
+//			if (!success) {
+//		        throw new RuntimeException("Failed during stock reduction");
+//		    }
+//		}
 //		
 		OrderResponse response = new OrderResponse();
 		response.setId(createdOrder.getId());
@@ -91,6 +94,31 @@ public class OrderService {
 		if (!"DRAFT".equals(order.getStatus())) {
 			throw new RuntimeException("invalid status");
 		}
+		List<OrderProduct> products =  opRepo.findAllByOrderId(id);
+		boolean available = true;
+		for (OrderProduct pr :products) {
+			
+			if (!inventoryClient.checkStock(pr.getProduct(), pr.getQuantity())) {
+				
+				available = false;
+				break;
+			}
+		}
+		
+		 if (!available) {
+	            throw new RuntimeException("Out of stock");
+	        }
+		
+		for (OrderProduct op:products) {
+			System.out.println("Before reservStock");
+			boolean success = inventoryClient.reserveStock(op.getProduct(), op.getQuantity(), id);
+			System.out.println(success);
+			if (!success) {
+		        throw new RuntimeException("Failed during stock reduction");
+		}
+		
+		
+	}
 		PaymentResponse response = paymentClient.createPayment(id, order.getTotalAmount());
 		order.setStatus("PENDING_PAYMENT");
 		repo.save(order);

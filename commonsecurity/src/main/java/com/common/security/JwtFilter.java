@@ -50,9 +50,10 @@ public class JwtFilter extends OncePerRequestFilter{
 			if (token != null) {
 				username = jwtUtil.extractUsername(token);
                 String role = jwtUtil.extractRole(token);
-
+                System.out.println(username);
+                System.out.println(role);
             authorities =
-            Collections.singleton(new SimpleGrantedAuthority("ROLE_" + role));
+            Collections.singleton(new SimpleGrantedAuthority(role));
 			}
 
 		}
@@ -64,6 +65,7 @@ public class JwtFilter extends OncePerRequestFilter{
 				SecurityContextHolder.getContext().setAuthentication(authToken);
 			}
 		}
+		System.out.println("working");
 		filterChain.doFilter(request, response);
 	}
 	

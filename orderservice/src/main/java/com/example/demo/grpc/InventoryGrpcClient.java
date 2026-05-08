@@ -18,16 +18,32 @@ public class InventoryGrpcClient {
 		CheckStockResponse response = inventoryStub.checkStock(request);
 		return response.getAvailable();
 	}
-	public boolean reduceStock(long productId, int quantity) {
-		ReduceStockRequest request = ReduceStockRequest.newBuilder()
+	public boolean reserveStock(long productId, int quantity, long orderId) {
+		ReserveStockRequest request = ReserveStockRequest.newBuilder()
 				.setProductId(productId)
 				.setQuantity(quantity)
+				.setOrderId(orderId)
 				.build();
 		
-		ReduceStockResponse response = inventoryStub.reduceStock(request);
+		ReserveStockResponse response = inventoryStub.reserveStock(request);
 		return response.getSuccess();
 	}
-	
+	public boolean confirmStock(long orderId) {
+		ConfirmStockRequest request = ConfirmStockRequest.newBuilder()
+				.setOrderId(orderId)
+				.build();
+		
+		ConfirmStockResponse response = inventoryStub.confirmStock(request);
+		return response.getSuccess();
+	}
+	public boolean releaseStock(long orderId) {
+		ReleaseStockRequest request = ReleaseStockRequest.newBuilder()
+				.setOrderId(orderId)
+				.build();
+		
+		ReleaseStockResponse response = inventoryStub.releaseStock(request);
+		return response.getSuccess();
+	}
 
 }
 
