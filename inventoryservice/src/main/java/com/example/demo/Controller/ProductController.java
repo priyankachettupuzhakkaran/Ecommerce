@@ -19,12 +19,16 @@ public class ProductController {
 	
 	@PostMapping("/addProduct")
 	public ResponseEntity<ApiResponse<Product>> createProduct(@RequestBody Productdto product) {
-		
+		System.out.println("reached productController");
 		Product newProd = service.addProduct(product);
 		
 			return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<Product>("productCreated", newProd)) ;
 	
 		
+	}
+	@PostMapping("/test")
+	public String test() {
+		return "test";
 	}
 	
 
