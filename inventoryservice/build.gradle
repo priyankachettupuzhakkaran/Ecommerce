@@ -23,6 +23,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation project(':commonsecurity')
+	implementation 'io.github.cdimascio:dotenv-java:3.0.0'
 	implementation 'net.devh:grpc-server-spring-boot-starter:3.0.0.RELEASE'
     implementation 'io.grpc:grpc-protobuf:1.62.2'
     implementation 'io.grpc:grpc-stub:1.62.2'
