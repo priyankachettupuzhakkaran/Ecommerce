@@ -1,0 +1,16 @@
+syntax="proto3";
+option java_package="com.priyanka.paymentservice.grpc";
+option java_multiple_files=true;
+service PaymentService {
+rpc createPayment(PaymentRequest) returns (PaymentResponse);
+} 
+message PaymentRequest{
+string orderId=1;
+double amount=2;
+}
+message PaymentResponse{
+string paymentIntentId=1;
+string clientSecret=2;
+string status=3;
+}
+
