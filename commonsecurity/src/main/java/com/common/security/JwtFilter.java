@@ -60,12 +60,13 @@ public class JwtFilter extends OncePerRequestFilter{
 		if (username != null && SecurityContextHolder.getContext().getAuthentication()==null) {
 			 
 			if(jwtUtil.validateToken(token)) {
+				System.out.println("is valid");
 				UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username, null, authorities);
 				authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 				SecurityContextHolder.getContext().setAuthentication(authToken);
 			}
 		}
-		System.out.println("working");
+		System.out.println("This point reached");
 		filterChain.doFilter(request, response);
 	}
 	

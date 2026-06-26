@@ -7,7 +7,7 @@ import com.example.grpc.*;
 
 @Service
 public class InventoryGrpcClient {
-	@GrpcClient("inventory-service")
+	@GrpcClient("inventoryservice")
 	private InventoryServiceGrpc.InventoryServiceBlockingStub inventoryStub;
 	public boolean checkStock(long productId, int quantity) {
 		CheckStockRequest request = CheckStockRequest.newBuilder()

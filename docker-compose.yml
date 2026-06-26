@@ -1,4 +1,4 @@
-version: "3.9"
+
 
 services:
 
@@ -86,19 +86,21 @@ services:
   user-service:
     build:
       context: ./userservice
+      dockerfile: Dockerfile
     image: priyankachettupuzhakkaran/user-service:v1.0
     container_name: user-service
     restart: always
     ports:
-      - "9095:9095"
+      - "8082:8082"
     environment:
       SPRING_DATASOURCE_URL: ${USER_DB_URL}
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
-      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
     depends_on:
       - user-db
-      - kafka
+      - service-registry
+      
 
   # =========================
   # INVENTORY SERVICE
@@ -107,6 +109,7 @@ services:
   inventory-service:
     build:
       context: ./inventoryservice
+      dockerfile: Dockerfile
     image: priyankachettupuzhakkaran/inventory-service:v1.0
     container_name: inventory-service
     restart: always
@@ -117,10 +120,11 @@ services:
       SPRING_DATASOURCE_URL: ${INVENTORY_DB_URL}
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
-      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
     depends_on:
       - inventory-db
-      - kafka
+      - service-registry
+      
 
   # =========================
   # PAYMENT SERVICE
@@ -129,6 +133,7 @@ services:
   payment-service:
     build:
       context: ./paymentservice
+      dockerfile: Dockerfile
     image: priyankachettupuzhakkaran/payment-service:v1.0
     container_name: payment-service
     restart: always
@@ -140,9 +145,12 @@ services:
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
     depends_on:
       - payment-db
       - kafka
+      - service-registry
 
   # =========================
   # ORDER SERVICE
@@ -151,6 +159,7 @@ services:
   order-service:
     build:
       context: ./orderservice
+      dockerfile: Dockerfile
     image: priyankachettupuzhakkaran/order-service:v1.0
     container_name: order-service
     restart: always
@@ -161,13 +170,37 @@ services:
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS}
+      INVENTORY_GRPC_ADDRESS: ${INVENTORY_GRPC_ADDRESS}
+      PAYMENT_GRPC_ADDRESS: ${PAYMENT_GRPC_ADDRESS}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
     depends_on:
       - order-db
       - kafka
-      - user-service
-      - inventory-service
-      - payment-service
+      - service-registry
 
+  service-registry:
+    build:
+      context: ./serviceregistry
+      dockerfile: Dockerfile
+    image: priyankachettupuzhakkaran/service-registry:v1.0
+    container_name: service-registry
+    restart: always
+    ports:
+      - "8761:8761"
+
+  api-gateway:
+    build:
+     context: ./api-gateway
+     dockerfile: Dockerfile
+    image: priyankachettupuzhakkaran/api-gateway:v1.0
+    container_name: api-gateway
+    restart: always
+    ports:
+     - "8080:8080"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka
+    depends_on:
+     - service-registry
 # =========================
 # VOLUMES
 # =========================

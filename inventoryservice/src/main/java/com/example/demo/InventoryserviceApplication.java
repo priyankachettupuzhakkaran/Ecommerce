@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 	    "com.example.demo",
 	    "com.common.security"
 	})
+
 public class InventoryserviceApplication {
 
 	public static void main(String[] args) {

@@ -10,7 +10,7 @@ import net.devh.boot.grpc.client.inject.GrpcClient;
 
 @Service
 public class PaymentClient {
-	@GrpcClient("payment-service")
+	@GrpcClient("paymentservice")
 	private PaymentServiceGrpc.PaymentServiceBlockingStub stub;
 	public PaymentResponse createPayment(Long orderId, double amount) {
 		PaymentRequest request = PaymentRequest.newBuilder()

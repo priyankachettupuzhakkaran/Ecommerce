@@ -1,10 +1,80 @@
+# =========================
+# Java / Spring Boot
+# =========================
+
 /build/
-/.gradle/
+.gradle/
 *.class
-*.log
+*.jar
+*.war
+
 /target/
+
+
+# =========================
+# IDE Files
+# =========================
+
+.idea/
+*.iml
+
 .project
 .classpath
 .settings/
 .sts4-cache/
+
+.vscode/
+
+
+# =========================
+# Logs
+# =========================
+
+*.log
+logs/
+
+
+# =========================
+# Environment / Secrets
+# =========================
+
 .env
+*.env
+
+application-local.properties
+application-dev.properties
+
+
+# =========================
+# OS Generated Files
+# =========================
+
+.DS_Store
+Thumbs.db
+
+
+# =========================
+# Docker
+# =========================
+
+docker-compose.override.yml
+
+
+# =========================
+# Temporary Files
+# =========================
+
+*.tmp
+*.swp
+*.bak
+# Build output anywhere
+**/build/
+**/bin/
+
+# Compiled Java
+*.class
+
+# Generated archives
+*.jar
+*.war
+**/bin/

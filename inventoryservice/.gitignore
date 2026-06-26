@@ -1,37 +1,69 @@
-HELP.md
-.gradle
-build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
+# =========================
+# Java / Spring Boot
+# =========================
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+/build/
+.gradle/
+*.class
+*.jar
+*.war
 
-### IntelliJ IDEA ###
-.idea
-*.iws
+/target/
+
+
+# =========================
+# IDE Files
+# =========================
+
+.idea/
 *.iml
-*.ipr
-out/
-!**/src/main/**/out/
-!**/src/test/**/out/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+.project
+.classpath
+.settings/
+.sts4-cache/
 
-### VS Code ###
 .vscode/
+
+
+# =========================
+# Logs
+# =========================
+
+*.log
+logs/
+
+
+# =========================
+# Environment / Secrets
+# =========================
+
+.env
+*.env
+
+application-local.properties
+application-dev.properties
+
+
+# =========================
+# OS Generated Files
+# =========================
+
+.DS_Store
+Thumbs.db
+
+
+# =========================
+# Docker
+# =========================
+
+docker-compose.override.yml
+
+
+# =========================
+# Temporary Files
+# =========================
+
+*.tmp
+*.swp
+*.bak

@@ -20,7 +20,7 @@ import com.stripe.net.Webhook;
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
-@RequestMapping("/webhook")
+@RequestMapping("/payments/webhook")
 public class StripeWebhookController {
 	 @Value("${stripe.webhook.secret}")
 	    private String webhookSecret;
@@ -53,7 +53,7 @@ public ResponseEntity<String> handleWebhook(HttpServletRequest req) throws Excep
 		String orderId = intent.getMetadata().get("orderId");
 
 		if (orderId == null) {
-			orderId="5";
+			orderId="31";
 		}
 
 		

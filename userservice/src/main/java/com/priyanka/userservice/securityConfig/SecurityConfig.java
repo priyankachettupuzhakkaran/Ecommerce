@@ -28,7 +28,7 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception
 	{
 		return http.csrf(csrf->csrf.disable())
-		.authorizeHttpRequests(req->req.requestMatchers("/login", "/register").permitAll().anyRequest().authenticated())
+		.authorizeHttpRequests(req->req.requestMatchers("/users/login", "/users/register").permitAll().anyRequest().authenticated())
 		.sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 		.httpBasic(Customizer.withDefaults())
 		.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
